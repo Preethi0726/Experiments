@@ -1,0 +1,42 @@
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Response contains post ID", function () {
+    let data = pm.response.json();
+    pm.expect(data.id).to.eql(1);
+});
+
+
+{
+  "title": "REST API Experiment",
+  "body": "Learning REST API using Postman",
+  "userId": 1
+}
+
+
+pm.test("Status code is 201", function () {
+    pm.response.to.have.status(201);
+});
+
+pm.test("Post created successfully", function () {
+    let data = pm.response.json();
+    pm.expect(data.title).to.eql("REST API Experiment");
+});
+
+{
+  "id": 1,
+  "title": "Updated REST API Title",
+  "body": "This post has been updated using PUT method",
+  "userId": 1
+}
+
+
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Post updated successfully", function () {
+    let data = pm.response.json();
+    pm.expect(data.title).to.eql("Updated REST API Title");
+});
