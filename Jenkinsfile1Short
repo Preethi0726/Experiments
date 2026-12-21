@@ -10,8 +10,12 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                slackSend(channel: 'C0CTX1N97UP', message: "Build #${env.BUILD_NUMBER} started")
-                git branch: 'main', url: 'https://github.com/Preethi0706/Maven-CI.git', credentialsId: 'Github-Token'
+                slackSend(channel: 'C0CTX1N97UP', 
+                message: "Build #${env.BUILD_NUMBER} started"
+                )
+                git branch: 'main', 
+                url: 'https://github.com/Preethi0706/Maven-CI.git', 
+                credentialsId: 'Github-Token'
             }
         }
 
@@ -42,13 +46,21 @@ pipeline {
 
     post {
         success {
-            slackSend(channel: 'C0CTX1N97UP', color: 'good', message: "Build #${env.BUILD_NUMBER} SUCCESS")
+            slackSend(channel: 'C0CTX1N97UP', 
+            color: 'good', 
+            message: "Build #${env.BUILD_NUMBER} SUCCESS")
         }
         failure {
-            slackSend(channel: 'C0CTX1N97UP', color: 'danger', message: "Build #${env.BUILD_NUMBER} FAILED")
+            slackSend(channel: 'C0CTX1N97UP', 
+            color: 'danger', 
+            message: "Build #${env.BUILD_NUMBER} FAILED"
+            )
         }
         unstable {
-            slackSend(channel: 'C0CTX1N97UP', color: 'warning', message: "Build #${env.BUILD_NUMBER} UNSTABLE")
+            slackSend(channel: 'C0CTX1N97UP', 
+            color: 'warning', 
+            message: "Build #${env.BUILD_NUMBER} UNSTABLE"
+            )
         }
     }
 }
